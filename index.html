@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Demos - Beauhurst (Task)</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="Style.css" />
+</head>
+
+<body class="bg-white text-slate-900">
+  <!-- Header -->
+  <header class="bg-[color:var(--bh-bg)] text-[color:var(--bh-text)] border-b border-white/10">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+
+      <div class="font-semibold tracking-tight text-2xl">Beauhurst</div>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-6 text-lg text-white/70">
+        <a class="hover:text-white" href="#">Product</a>
+        <a class="hover:text-white" href="#">Solutions</a>
+        <a class="hover:text-white" href="#">Data</a>
+        <a class="hover:text-white" href="#">Resources</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- CTA -->
+        <a href="#book-demo"
+          class="hidden sm:inline-flex items-center rounded-md bg-[color:var(--bh-yellow)] px-4 py-2 text-sm font-semibold text-black hover:opacity-95">
+          Book a demo
+        </a>
+
+        <!-- Hamburger menu for mobile -->
+        <button id="mobileMenuBtn"
+          class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 hover:bg-white/5"
+          aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <div class="flex flex-col justify-between h-4">
+            <span class="block h-0.5 w-5 bg-white/80"></span>
+            <span class="block h-0.5 w-5 bg-white/80"></span>
+            <span class="block h-0.5 w-5 bg-white/80"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-3 text-sm text-white/80">
+        <a class="hover:text-white" href="#">Product</a>
+        <a class="hover:text-white" href="#">Solutions</a>
+        <a class="hover:text-white" href="#">Data</a>
+        <a class="hover:text-white" href="#">Resources</a>
+
+        <a href="#book-demo"
+          class="mt-2 inline-flex justify-center rounded-md bg-[color:var(--bh-yellow)] px-4 py-2 font-semibold text-black hover:opacity-95">
+          Book a demo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section
+      class="relative bg-[color:var(--bh-bg)] text-[color:var(--bh-text)] min-h-[62vh] flex items-center overflow-hidden">
+
+      <!-- Background pattern image -->
+      <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-[url('Images/hero-pattern.png')] bg-cover bg-center opacity-[0.18]"></div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4 py-12 relative w-full">
+        <div class="relative grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div class="max-w-xl">
+            <p class="text-sm font-medium text-[color:var(--bh-yellow)]">Interactive demos</p>
+
+            <h1 class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight leading-tight">
+              Experience the platform,<br /> feature by feature
+            </h1>
+
+            <p class="mt-4 text-base md:text-lg text-[color:var(--bh-muted)]">
+              Short, guided tours to help you get value from Beauhurst faster.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="#explore"
+                class="inline-flex justify-center rounded-md bg-[color:var(--bh-yellow)] px-5 py-3 text-sm font-semibold text-black hover:opacity-95">
+                Explore demos
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero image panel -->
+          <div class="relative">
+            <div class="relative lg:absolute lg:right-0 lg:top-0 w-full">
+              <div class="bg-white/10 border border-white/15 overflow-hidden
+                          h-[210px] sm:h-[240px] md:h-[280px] lg:h-[320px]">
+                <img src="Images/Screenshot-2024-10-15-at-11.webp" alt="Beauhurst platform preview"
+                  class="h-full w-full object-cover object-center" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section id="explore" class="bg-white">
+      <div class="mx-auto max-w-6xl px-4 pt-12">
+        <div class="grid gap-6 md:grid-cols-2 md:items-end">
+          <h2 class="text-2xl font-semibold tracking-tight">Explore demos</h2>
+          <p class="text-lg text-slate-600 md:max-w-md md:justify-self-end">
+            Explore a range of interactive demos that showcase key features and common workflows.
+          </p>
+        </div>
+
+        <!-- user filters -->
+        <div class="mt-6 flex flex-wrap gap-2">
+          <button data-filter="all"
+            class="filter-btn rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white" aria-pressed="true">
+            All
+          </button>
+          <button data-filter="investors"
+            class="filter-btn rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            aria-pressed="false">
+            Investors
+          </button>
+          <button data-filter="founders"
+            class="filter-btn rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            aria-pressed="false">
+            Founders
+          </button>
+          <button data-filter="corporate"
+            class="filter-btn rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            aria-pressed="false">
+            Corporate
+          </button>
+          <button data-filter="researchers"
+            class="filter-btn rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            aria-pressed="false">
+            Researchers
+          </button>
+        </div>
+      </div>
+
+
+
+      <!-- SECTION: Popular demos -->
+      <div class="mx-auto max-w-6xl px-4 pt-10" data-demo-section>
+        <h3 class="text-lg font-semibold text-slate-700">Popular Demos</h3>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article data-role="investors" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Portfolio</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">How to Find Economic Data in Your Area</h4>
+            <p class="mt-3 text-sm text-white/70">Find regional signals and compare activity quickly.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Investors</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="researchers" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Collections</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">How to Get the Most Out of Company House Data</h4>
+            <p class="mt-3 text-sm text-white/70">Use filters and structured views to speed up research.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Researchers</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="founders" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Portfolio</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">How to Find a Company’s Shareholders</h4>
+            <p class="mt-3 text-sm text-white/70">Understand ownership and key changes at a glance.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Founders</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="corporate" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Collections</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">
+              How to Find and Evaluate Niche Companies on Beauhurst
+            </h4>
+            <p class="mt-3 text-sm text-white/70">Identify relevant companies and compare quickly.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Corporate</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+          <button data-load-more
+            class="rounded-md border border-slate-300 bg-slate-200 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-300">
+            Load more
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION: Collections demos -->
+      <div class="mx-auto max-w-6xl px-4 pt-10" data-demo-section>
+        <h3 class="text-lg font-semibold text-slate-700">Collections Demos</h3>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article data-role="investors" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Collections</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">How Investors Use Beauhurst to Enrich their CRM</h4>
+            <p class="mt-3 text-sm text-white/70">Structure lists and share with stakeholders.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Investors</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="researchers" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Collections</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">Build a Target List for a Theme</h4>
+            <p class="mt-3 text-sm text-white/70">Compare signals and keep notes in one place.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Researchers</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="corporate" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Collections</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">Evaluate a Market Segment</h4>
+            <p class="mt-3 text-sm text-white/70">Scan, shortlist, and share internally.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Corporate</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="founders" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Collections</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">How to Conduct a Company Financial Health Check</h4>
+            <p class="mt-3 text-sm text-white/70">Quickly review key company signals.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Founders</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+          <button data-load-more
+            class="rounded-md border border-slate-300 bg-slate-200 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-300">
+            Load more
+          </button>
+        </div>
+      </div>
+
+      <!-- SECTION: Portfolio demos -->
+      <div class="mx-auto max-w-6xl px-4 pt-10 pb-12" data-demo-section>
+        <h3 class="text-lg font-semibold text-slate-700">Portfolio Demos</h3>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article data-role="investors" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Portfolio</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">Company Turnover Check on UK Businesses</h4>
+            <p class="mt-3 text-sm text-white/70">Track growth signals over time.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Investors</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="researchers" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Portfolio</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">Build a Portfolio Watchlist</h4>
+            <p class="mt-3 text-sm text-white/70">Save companies and monitor changes.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Researchers</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="corporate" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Portfolio</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">How to Find Mid-Market Corporates on Beauhurst</h4>
+            <p class="mt-3 text-sm text-white/70">Segment companies and compare quickly.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Corporate</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+
+          <article data-role="founders" class="demo-card">
+            <p class="text-[11px] font-semibold text-[color:var(--bh-yellow)] tracking-wide uppercase">Portfolio</p>
+            <h4 class="mt-3 text-base font-semibold leading-snug">Prepare a Funding Snapshot</h4>
+            <p class="mt-3 text-sm text-white/70">Summarise funding activity and milestones.</p>
+            <div class="mt-auto pt-6 flex items-center justify-between">
+              <span class="text-xs text-white/60">Best for: Founders</span>
+              <a href="#" class="text-sm font-medium text-[color:var(--bh-yellow)] hover:underline">Launch demo →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+          <button data-load-more
+            class="rounded-md border border-slate-300 bg-slate-200 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-300">
+            Load more
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section id="book-demo" class="bg-[color:var(--bh-bg)] text-[color:var(--bh-text)] border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-semibold">Want a guided walkthrough?</h2>
+          <p class="mt-1 text-sm text-white/70">Book a demo and we’ll tailor it to your use case.</p>
+        </div>
+        <a href="#"
+          class="inline-flex justify-center rounded-md bg-[color:var(--bh-yellow)] px-5 py-3 text-sm font-semibold text-black hover:opacity-95">
+          Book a demo
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[color:var(--bh-bg)] text-white/70">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+
+      <div class="border-t border-white/10 mb-8 md:mb-10"></div>
+
+      <div class="grid gap-8 md:gap-10 lg:grid-cols-4 items-start">
+        <div class="pt-1">
+          <div class="font-semibold text-white logo text-2xl">Beauhurst</div>
+        </div>
+
+        <div class="lg:col-span-3 grid grid-cols-2 gap-8 md:gap-10 lg:grid-cols-3 text-sm">
+          <ul class="space-y-3">
+            <li><a class="text-white/70 hover:text-white transition" href="#">Home</a></li>
+            <li><a class="text-white/70 hover:text-white transition" href="#">About</a></li>
+          </ul>
+
+          <ul class="space-y-3">
+            <li><a class="text-white/70 hover:text-white transition" href="#">Product</a></li>
+            <li><a class="text-white/70 hover:text-white transition" href="#">Data</a></li>
+          </ul>
+
+          <ul class="space-y-3 col-span-2 lg:col-span-1">
+            <li><a class="text-white/70 hover:text-white transition" href="#">Articles</a></li>
+            <li><a class="text-white/70 hover:text-white transition" href="#">Stories</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 md:mt-10 grid gap-8 md:gap-10 lg:grid-cols-4">
+        <div class="hidden lg:block"></div>
+
+        <div class="lg:col-span-3 grid grid-cols-2 gap-8 md:gap-10 lg:grid-cols-3 text-sm">
+          <ul class="space-y-3">
+            <li><a class="text-white/70 hover:text-white transition" href="#">Contact</a></li>
+            <li><a class="text-white/70 hover:text-white transition" href="#">Imprint</a></li>
+          </ul>
+
+          <ul class="space-y-3">
+            <li><a class="text-white/70 hover:text-white transition" href="#">Privacy Notice</a></li>
+            <li><a class="text-white/70 hover:text-white transition" href="#">Data Policy</a></li>
+          </ul>
+
+          <ul class="space-y-3 col-span-2 lg:col-span-1">
+            <li><a class="text-white/70 hover:text-white transition" href="#">Terms &amp; Conditions</a></li>
+            <li><a class="text-white/70 hover:text-white transition" href="#">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 md:mt-12 border-t border-white/10 pt-6 md:pt-8">
+        <p class="text-xs text-white/50">© 2026 Beauhurst. All rights reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="Script.js"></script>
+</body>
+
+</html>

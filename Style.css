@@ -1,0 +1,57 @@
+/* Theme */
+
+:root {
+  --bh-bg: #0b0f14;
+  --bh-panel: #0f1620;
+  --bh-panel-2: #0c121a;
+  --bh-border: rgba(255, 255, 255, .10);
+  --bh-text: rgba(255, 255, 255, .92);
+  --bh-muted: rgba(255, 255, 255, .70);
+  --bh-yellow: #f5c400;
+}
+
+/* Globals */
+
+html {
+  font-size: 17px;
+}
+/* Cards */
+.demo-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--bh-bg);
+  color: #fff;
+  border: 1px solid var(--bh-border);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+@media (min-width: 640px) {
+  .demo-card {
+    min-height: 350px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .demo-card {
+    min-height: 380px;
+  }
+}
+
+.demo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./Images/hero-pattern.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 160%;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.demo-card>* {
+  position: relative;
+}
